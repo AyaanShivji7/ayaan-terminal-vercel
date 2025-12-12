@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ayaan Terminal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg-deep: #020617;
+      --bg-main: #050b1b;
+      --bg-panel: #0b1120;
+      --navy: #0f172a;
+      --accent: #00e0b8;
+      --accent-soft: #38bdf8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .header-action {
+      margin-left: auto;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #021015;
+      box-shadow: 0 12px 30px rgba(0, 224, 184, 0.35);
+      transition:
+        transform 0.16s ease-out,
+        box-shadow 0.16s ease-out,
+        opacity 0.16s ease-out,
+        border-color 0.16s ease-out,
+        background 0.16s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(0, 224, 184, 0.5);
+      opacity: 0.96;
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 8px 20px rgba(0, 224, 184, 0.28);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.7);
+    }
+
+    .btn-full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* LAYOUT */
+
+    main {
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 2.5rem;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1, h2 {
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    /* HOME PAGE */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-heading {
+      font-size: 2.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #1e293b 0, #020617 50%);
+      border-radius: 20px;
+      border: 1px solid #1f2937;
+      padding: 1.2rem 1.1rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85);
+      font-size: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-card-sub {
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-meta {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .meta-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 0.8rem 0.8rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      margin-bottom: 0.15rem;
+      color: #6b7280;
+    }
+
+    /* FORMS */
+
+    .auth-card {
+      max-width: 420px;
+      margin: 1.5rem auto 0;
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem 1.8rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9);
+    }
+
+    .auth-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .auth-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .form-field {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .input {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(0, 224, 184, 0.4);
+    }
+
+    .error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      min-height: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .auth-footer {
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* TERMINAL */
+
+    .terminal-subhead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .terminal-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 1000px) {
+      .terminal-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 0.9rem 0.9rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
+      border-color: #3b82f6;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* WATCHLIST */
+
+    .watchlist-search {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .watchlist-search input {
+      flex: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    thead {
+      border-bottom: 1px solid var(--border);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.3rem 0.25rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .change-pos {
+      color: #4ade80;
+    }
+
+    .change-neg {
+      color: #f97373;
+    }
+
+    .change-flat {
+      color: var(--muted);
+    }
+
+    .watchlist-empty {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .panel-footer-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* DAILY 10 */
+
+    .daily-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .daily-item {
+      padding: 0.4rem 0.5rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition:
+        border-color 0.16s ease,
+        background-color 0.16s ease,
+        transform 0.16s ease,
+        box-shadow 0.16s ease;
+    }
+
+    .daily-item:hover {
+      border-color: #3b82f6;
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.85);
+    }
+
+    .daily-symbol {
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .daily-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .daily-risk {
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 0.13rem 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .daily-detail {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.4rem;
+    }
+
+    .daily-detail h3 {
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .daily-detail ul {
+      margin: 0.25rem 0 0.5rem 1.1rem;
+    }
+
+    .daily-detail li {
+      margin-bottom: 0.15rem;
+    }
+
+    /* CHAT */
+
+    .chat-messages {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.55rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      overflow-y: auto;
+      background: #020617;
+    }
+
+    .chat-message {
+      max-width: 100%;
+      padding: 0.35rem 0.45rem;
+      border-radius: 10px;
+    }
+
+    .chat-message.user {
+      align-self: flex-end;
+      background: rgba(37, 99, 235, 0.25);
+    }
+
+    .chat-message.bot {
+      align-self: flex-start;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border);
+    }
+
+    .chat-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.12rem;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .chat-input-row .input {
+      flex: 1;
+    }
+
+    /* STOCK DETAIL PAGE */
+
+    .detail-card {
+      max-width: 720px;
+      margin: 1.5rem auto 0;
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem 1.8rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .detail-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .detail-meta {
+      font-size: 0.82rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .detail-section-title {
+      font-weight: 500;
+      margin-top: 0.7rem;
+      margin-bottom: 0.1rem;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .detail-card ul {
+      margin: 0.25rem 0 0.6rem 1.1rem;
+    }
+
+    .detail-card li {
+      margin-bottom: 0.15rem;
+    }
+
+    .detail-disclaimer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">AYAAN TERMINAL</div>
+      <div class="header-action">
+        <button id="headerActionBtn" class="btn">Login/Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div>
+          <h1 class="hero-heading">
+            An AI-powered investing terminal for
+            <span class="hero-highlight">serious young investors.</span>
+          </h1>
+          <p class="hero-sub">
+            Ayaan Terminal combines a live watchlist, AI-selected daily ideas, and a
+            quant-style chatbot so you can build conviction instead of guessing.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">Live market watchlist</span>
+            <span class="tag">AI Daily 10 picks</span>
+            <span class="tag">Quant chat in your pocket</span>
+          </div>
+          <button class="btn" onclick="goToLoginFromHome()">
+            Login / Sign Up to Access Terminal
+          </button>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <div class="meta-label">Built by</div>
+              <div>Ayaan Shivji – student investor focused on AI, public markets, and real estate modeling.</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">What it does</div>
+              <div>Surfaces ideas, explains the “why” behind them, and lets you ask follow-up questions like a quant team would.</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Who it’s for</div>
+              <div>High school and university students who actually care about understanding the market, not just chasing hype.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Inside the Ayaan Terminal</div>
+          <div class="hero-card-sub">
+            Three core panels that mirror how a real analyst desk thinks about the market.
+          </div>
+          <ul>
+            <li><strong>Watchlist:</strong> Your tickers, live quotes, last close, and intraday move.</li>
+            <li><strong>AI Daily 10:</strong> A rolling list of ten names picked by AI as interesting ideas.</li>
+            <li><strong>Quant Chat:</strong> Ask about risk, catalysts, or how to think about a name. Get structured, analyst-style answers.</li>
+          </ul>
+          <p style="margin-top:0.7rem; font-size:0.82rem; color:var(--muted);">
+            Everything you see here is a model right now – no accounts, no stored data. It’s a working prototype of the experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="page-login" class="page">
+      <div class="auth-card">
+        <h1 class="auth-title">Login</h1>
+        <p class="auth-sub">
+          Enter an email and password to access the Ayaan Terminal. This is a mock login –
+          credentials are not saved anywhere.
+        </p>
+        <div class="form-field">
+          <label class="form-label" for="loginEmail">Email</label>
+          <input id="loginEmail" class="input" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input id="loginPassword" class="input" type="password" placeholder="Enter a password" />
+        </div>
+        <div id="loginError" class="error"></div>
+        <button class="btn btn-full" onclick="handleLogin()">Login</button>
+        <button class="btn btn-secondary btn-full" style="margin-top:0.4rem;" onclick="goToSignup()">
+          Sign Up
+        </button>
+        <div class="auth-footer">
+          Model only: this flow doesn’t create real accounts or store anything. It just unlocks the prototype terminal.
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNUP PAGE -->
+    <section id="page-signup" class="page">
+      <div class="auth-card">
+        <h1 class="auth-title">Sign Up</h1>
+        <p class="auth-sub">
+          Create a model account to access the Ayaan Terminal. Passwords are only checked in the browser and aren’t stored.
+        </p>
+        <div class="form-field">
+          <label class="form-label" for="signupEmail">Email</label>
+          <input id="signupEmail" class="input" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="signupPassword">Password</label>
+          <input id="signupPassword" class="input" type="password" placeholder="Create a password" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="signupPasswordConfirm">Confirm Password</label>
+          <input id="signupPasswordConfirm" class="input" type="password" placeholder="Re-enter the password" />
+        </div>
+        <div id="signupError" class="error"></div>
+        <button class="btn btn-full" onclick="handleSignup()">Create Account</button>
+        <button class="btn btn-secondary btn-full" style="margin-top:0.4rem;" onclick="goToLogin()">
+          Back to Login
+        </button>
+        <div class="auth-footer">
+          This is a non-persistent model. Matching passwords are only used to validate the form before letting you into the terminal.
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL PAGE -->
+    <section id="page-terminal" class="page">
+      <h1>Ayaan Terminal</h1>
+      <p class="terminal-subhead">
+        Your watchlist on the left, AI Daily 10 in the middle, and a quant-style chatbot on the right.
+        All account and chat behavior is model-only for now – nothing is stored.
+      </p>
+
+      <div class="terminal-grid">
+        <!-- WATCHLIST PANEL -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Watchlist</div>
+              <div class="panel-sub">Add tickers to see live price, previous close, and change.</div>
+            </div>
+            <span class="badge">Live quotes</span>
+          </div>
+
+          <div class="watchlist-search">
+            <input
+              id="watchlistInput"
+              class="input"
+              type="text"
+              placeholder="Type a ticker (e.g. NVDA) and press Enter"
+            />
+          </div>
+
+          <div style="flex:1; overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Last Price</th>
+                  <th>Prev Close</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistTableBody"></tbody>
+            </table>
+            <div id="watchlistEmpty" class="watchlist-empty">
+              Your watchlist is empty. Try adding NVDA, AAPL, MSFT, etc.
+            </div>
+          </div>
+
+          <div class="panel-footer-note">
+            Quotes are fetched through a secure backend endpoint on Vercel.
+            Your Finnhub API key is kept on the server and never exposed in the browser.
+          </div>
+        </div>
+
+        <!-- DAILY 10 PANEL -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">AI Daily 10 Picks</div>
+              <div class="panel-sub">
+                Ten stocks surfaced by AI as interesting ideas. Click any name for a full breakdown.
+              </div>
+            </div>
+            <span class="badge">Model data</span>
+          </div>
+
+          <ul id="dailyList" class="daily-list"></ul>
+
+          <div id="dailyDetail" class="daily-detail">
+            <p>Select a name to see a sample “why this is in the list” explanation.</p>
+          </div>
+        </div>
+
+        <!-- QUANT CHAT PANEL -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Quant Chatbot</div>
+              <div class="panel-sub">
+                Ask about tickers, risk, or catalysts. Returns a structured, mock quant-style response.
+              </div>
+            </div>
+            <span class="badge">Prototype</span>
+          </div>
+
+          <div id="chatMessages" class="chat-messages"></div>
+
+          <form id="chatForm" class="chat-input-row">
+            <input
+              id="chatInput"
+              class="input"
+              type="text"
+              placeholder="Ask a question (e.g. 'What are the main risks for NVDA?')"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn">Send</button>
+          </form>
+
+          <div class="panel-footer-note">
+            This chatbot is a front-end mock – it doesn’t call a real model yet, but shows how the UX will feel.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOCK DETAIL PAGE (FOR DAILY 10) -->
+    <section id="page-stock-detail" class="page">
+      <button class="btn btn-secondary" onclick="backToTerminal()">
+        ← Back to Terminal
+      </button>
+
+      <div id="stockDetailCard" class="detail-card">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**********************
+     * GLOBAL APP STATE  *
+     **********************/
+    let isLoggedIn = false;
+
+    const pages = {
+      home: document.getElementById("page-home"),
+      login: document.getElementById("page-login"),
+      signup: document.getElementById("page-signup"),
+      terminal: document.getElementById("page-terminal"),
+      stockDetail: document.getElementById("page-stock-detail"),
+    };
+
+    const headerActionBtn = document.getElementById("headerActionBtn");
+
+    function showPage(name) {
+      Object.values(pages).forEach((p) => p.classList.remove("active"));
+      if (pages[name]) {
+        pages[name].classList.add("active");
+      }
+      updateHeaderButton();
+    }
+
+    function updateHeaderButton() {
+      if (isLoggedIn) {
+        headerActionBtn.textContent = "Logout";
+        headerActionBtn.onclick = handleLogout;
+      } else {
+        headerActionBtn.textContent = "Login/Sign Up";
+        headerActionBtn.onclick = () => showPage("login");
+      }
+    }
+
+    function goToLoginFromHome() {
+      showPage("login");
+    }
+
+    function goToLogin() {
+      showPage("login");
+    }
+
+    function goToSignup() {
+      showPage("signup");
+    }
+
+    function handleLogout() {
+      isLoggedIn = false;
+      showPage("home");
+    }
+
+    /**********************
+     *  LOGIN / SIGNUP   *
+     **********************/
+    const loginEmailEl = document.getElementById("loginEmail");
+    const loginPasswordEl = document.getElementById("loginPassword");
+    const loginErrorEl = document.getElementById("loginError");
+
+    function handleLogin() {
+      const email = loginEmailEl.value.trim();
+      const pwd = loginPasswordEl.value.trim();
+      loginErrorEl.textContent = "";
+
+      if (!email || !pwd) {
+        loginErrorEl.textContent = "Please enter both an email and a password.";
+        return;
+      }
+
+      // Model only: accept any email/password, don't store.
+      isLoggedIn = true;
+      loginEmailEl.value = "";
+      loginPasswordEl.value = "";
+      showPage("terminal");
+    }
+
+    const signupEmailEl = document.getElementById("signupEmail");
+    const signupPwdEl = document.getElementById("signupPassword");
+    const signupPwdConfirmEl = document.getElementById("signupPasswordConfirm");
+    const signupErrorEl = document.getElementById("signupError");
+
+    function handleSignup() {
+      const email = signupEmailEl.value.trim();
+      const pwd = signupPwdEl.value;
+      const pwd2 = signupPwdConfirmEl.value;
+      signupErrorEl.textContent = "";
+
+      if (!email || !pwd || !pwd2) {
+        signupErrorEl.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      if (pwd !== pwd2) {
+        signupErrorEl.textContent = "Passwords do not match. Please re-enter them.";
+        return;
+      }
+
+      if (pwd.length < 4) {
+        signupErrorEl.textContent = "Password should be at least 4 characters for this demo.";
+        return;
+      }
+
+      // Model only: we don't store anything. Just treat this as a successful signup + login.
+      isLoggedIn = true;
+      signupEmailEl.value = "";
+      signupPwdEl.value = "";
+      signupPwdConfirmEl.value = "";
+      showPage("terminal");
+    }
+
+    /**********************
+     *  WATCHLIST + API  *
+     **********************/
+    const watchlistInput = document.getElementById("watchlistInput");
+    const watchlistTableBody = document.getElementById("watchlistTableBody");
+    const watchlistEmpty = document.getElementById("watchlistEmpty");
+
+    const watchlist = []; // { symbol, lastPrice, prevClose, change }
+
+    async function fetchQuote(symbol) {
+      try {
+        const res = await fetch(
+          `/api/quote?symbol=${encodeURIComponent(symbol.toUpperCase().trim())}`
+        );
+        if (!res.ok) {
+          console.error("API error for", symbol, res.status);
+          return null;
+        }
+        const data = await res.json();
+        return {
+          symbol: data.symbol || symbol.toUpperCase().trim(),
+          lastPrice: data.lastPrice,
+          prevClose: data.prevClose,
+        };
+      } catch (e) {
+        console.error("Network error fetching quote for", symbol, e);
+        return null;
+      }
+    }
+
+    async function addWatchlistSymbol(rawSymbol) {
+      const sym = rawSymbol.toUpperCase().trim();
+      if (!sym) return;
+      if (watchlist.some((item) => item.symbol === sym)) return;
+
+      // Add placeholder row first
+      watchlist.push({
+        symbol: sym,
+        lastPrice: null,
+        prevClose: null,
+        change: null,
+      });
+      renderWatchlist();
+
+      const quote = await fetchQuote(sym);
+      if (!quote) return;
+
+      const item = watchlist.find((i) => i.symbol === sym);
+      if (!item) return;
+
+      item.lastPrice = quote.lastPrice;
+      item.prevClose = quote.prevClose;
+
+      if (item.lastPrice != null && item.prevClose != null && item.prevClose !== 0) {
+        const diff = item.lastPrice - item.prevClose;
+        item.change = (diff / item.prevClose) * 100;
+      } else {
+        item.change = null;
+      }
+
+      renderWatchlist();
+    }
+
+    function renderWatchlist() {
+      watchlistTableBody.innerHTML = "";
+      watchlistEmpty.style.display = watchlist.length === 0 ? "block" : "none";
+
+      watchlist.forEach((item) => {
+        const tr = document.createElement("tr");
+
+        const changePct =
+          item.change == null
+            ? null
+            : `${item.change >= 0 ? "+" : ""}${item.change.toFixed(2)}%`;
+
+        let changeClass = "change-flat";
+        if (item.change > 0) changeClass = "change-pos";
+        else if (item.change < 0) changeClass = "change-neg";
+
+        tr.innerHTML = `
+          <td>${item.symbol}</td>
+          <td>${item.lastPrice != null ? item.lastPrice.toFixed(2) : "-"}</td>
+          <td>${item.prevClose != null ? item.prevClose.toFixed(2) : "-"}</td>
+          <td class="${changeClass}">${changePct || "-"}</td>
+        `;
+        watchlistTableBody.appendChild(tr);
+      });
+    }
+
+    async function refreshAllQuotes() {
+      for (const item of watchlist) {
+        const quote = await fetchQuote(item.symbol);
+        if (!quote) continue;
+        item.lastPrice = quote.lastPrice;
+        item.prevClose = quote.prevClose;
+        if (item.lastPrice != null && item.prevClose != null && item.prevClose !== 0) {
+          const diff = item.lastPrice - item.prevClose;
+          item.change = (diff / item.prevClose) * 100;
+        } else {
+          item.change = null;
+        }
+      }
+      renderWatchlist();
+    }
+
+    watchlistInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const val = watchlistInput.value;
+        watchlistInput.value = "";
+        addWatchlistSymbol(val);
+      }
+    });
+
+    // Auto-refresh every 30 seconds (live-ish)
+    setInterval(refreshAllQuotes, 30000);
+
+    /**********************
+     *  AI DAILY 10      *
+     **********************/
+    const dailyIdeas = [
+      {
+        symbol: "NVDA",
+        name: "NVIDIA Corporation",
+        risk: "Growth",
+        horizon: "Next 3–12 months",
+        note: "AI infrastructure and data center demand story.",
+        confidence: 88,
+        targetRange: "$150 – $165",
+        thesis:
+          "NVDA is central to current AI infrastructure buildout, with strong demand from hyperscalers and leading GPU technology.",
+        drivers: [
+          "Continued AI training/inference capex from major cloud providers.",
+          "Expansion into inference, networking, and software ecosystems.",
+          "Upside if AI spending stays stronger for longer than consensus expects.",
+        ],
+        risks: [
+          "AI demand slowdown or digestion period after large capex waves.",
+          "Export controls or regulatory limitations in key regions.",
+        ],
+      },
+      {
+        symbol: "AAPL",
+        name: "Apple Inc.",
+        risk: "Conservative",
+        horizon: "Next 12–24 months",
+        note: "Ecosystem strength, services, and buybacks.",
+        confidence: 80,
+        targetRange: "$210 – $225",
+        thesis:
+          "AAPL combines a sticky hardware ecosystem with growing high-margin services and a consistent capital return program.",
+        drivers: [
+          "Expansion of services revenue and ecosystem lock-in.",
+          "Ongoing share repurchases supporting EPS growth.",
+        ],
+        risks: [
+          "Hardware cycles and upgrade timing can create volatility.",
+          "Regulatory pressure on app store practices and ecosystem control.",
+        ],
+      },
+      {
+        symbol: "MSFT",
+        name: "Microsoft Corporation",
+        risk: "Conservative",
+        horizon: "Next 12–24 months",
+        note: "Cloud + AI via Azure and productivity suites.",
+        confidence: 85,
+        targetRange: "$430 – $460",
+        thesis:
+          "MSFT is levered to cloud and AI adoption through Azure and AI-enabled productivity tools across its stack.",
+        drivers: [
+          "Sustained Azure growth and AI workload adoption.",
+          "Monetization of AI copilots across Office and developer tools.",
+        ],
+        risks: [
+          "Cloud growth deceleration versus prior years.",
+          "Intensifying competition from other hyperscalers.",
+        ],
+      },
+      {
+        symbol: "AMZN",
+        name: "Amazon.com, Inc.",
+        risk: "Growth",
+        horizon: "Next 3–12 months",
+        note: "AWS + retail margin expansion opportunity.",
+        confidence: 83,
+        targetRange: "$210 – $235",
+        thesis:
+          "AMZN has dual levers: AWS recovery plus margin expansion in retail and advertising.",
+        drivers: [
+          "Cloud spending recovery driving AWS revenue and margins.",
+          "Retail efficiency, automation, and ad growth supporting profitability.",
+        ],
+        risks: [
+          "Macro-driven weakness in e-commerce and discretionary spend.",
+          "Cloud competition and pricing pressure across hyperscalers.",
+        ],
+      },
+      {
+        symbol: "GOOGL",
+        name: "Alphabet Inc.",
+        risk: "Growth",
+        horizon: "Next 3–12 months",
+        note: "Search, YouTube, cloud, and AI optionality.",
+        confidence: 82,
+        targetRange: "$190 – $210",
+        thesis:
+          "GOOGL is exposed to digital ad recovery and AI integration across search, YouTube, and cloud.",
+        drivers: [
+          "Ad demand recovery across search and video.",
+          "Effective AI integration improving relevance and engagement.",
+        ],
+        risks: [
+          "Regulatory and antitrust actions globally.",
+          "AI competition impacting search economics and user behavior.",
+        ],
+      },
+      {
+        symbol: "TSLA",
+        name: "Tesla, Inc.",
+        risk: "Speculative",
+        horizon: "Next 6–24 months",
+        note: "High-volatility EV and autonomy story.",
+        confidence: 72,
+        targetRange: "$250 – $290",
+        thesis:
+          "TSLA sits at the intersection of EVs, autonomy, and energy, but carries high sentiment and execution risk.",
+        drivers: [
+          "Progress on autonomy, software, and robotaxi narratives.",
+          "Manufacturing efficiencies and cost reductions in vehicles.",
+        ],
+        risks: [
+          "EV demand cyclicality and pricing pressure.",
+          "Intensifying competition from legacy and new EV players.",
+        ],
+      },
+      {
+        symbol: "META",
+        name: "Meta Platforms, Inc.",
+        risk: "Growth",
+        horizon: "Next 3–12 months",
+        note: "Ad optimization and Reels scale.",
+        confidence: 81,
+        targetRange: "$550 – $600",
+        thesis:
+          "META benefits from AI-driven ad optimization and engagement growth in Reels and core apps.",
+        drivers: [
+          "Improved ad tools and targeting with AI.",
+          "Cost discipline and margin expansion in core businesses.",
+        ],
+        risks: [
+          "Regulatory and privacy changes impacting data use.",
+          "Ad demand cyclicality in a macro slowdown.",
+        ],
+      },
+      {
+        symbol: "NFLX",
+        name: "Netflix, Inc.",
+        risk: "Growth",
+        horizon: "Next 3–12 months",
+        note: "Streaming scale, pricing power, ad tier.",
+        confidence: 78,
+        targetRange: "$700 – $760",
+        thesis:
+          "NFLX leverages global scale and an evolving ad-supported tier to grow revenue per member and profitability.",
+        drivers: [
+          "Subscriber growth and engagement from strong content.",
+          "Ad-supported tier monetization and pricing power.",
+        ],
+        risks: [
+          "Content costs versus returns on investment.",
+          "Competition in streaming and shifting consumer preferences.",
+        ],
+      },
+      {
+        symbol: "BRK.B",
+        name: "Berkshire Hathaway Inc.",
+        risk: "Conservative",
+        horizon: "Next 12–36 months",
+        note: "Diversified exposure to quality businesses.",
+        confidence: 79,
+        targetRange: "$440 – $470",
+        thesis:
+          "BRK.B offers diversified exposure to quality public and private businesses with a strong capital allocation track record.",
+        drivers: [
+          "Underlying portfolio performance across sectors.",
+          "Insurance and reinsurance profit contribution.",
+        ],
+        risks: [
+          "Macro drawdowns impacting portfolio holdings.",
+          "Succession uncertainty around key leadership.",
+        ],
+      },
+      {
+        symbol: "SHOP",
+        name: "Shopify Inc.",
+        risk: "Speculative",
+        horizon: "Next 3–12 months",
+        note: "E-commerce enablement and operating leverage.",
+        confidence: 74,
+        targetRange: "$80 – $90",
+        thesis:
+          "SHOP is a levered play on merchants building online businesses, with potential operating leverage at scale.",
+        drivers: [
+          "Merchant growth and higher attach of payments and services.",
+          "Improved margin structure as revenue scales.",
+        ],
+        risks: [
+          "SMB exposure in a macro slowdown.",
+          "Competition in commerce platforms and enablement tools.",
+        ],
+      },
+    ];
+
+    const dailyListEl = document.getElementById("dailyList");
+    const dailyDetailEl = document.getElementById("dailyDetail");
+    const stockDetailCardEl = document.getElementById("stockDetailCard");
+
+    function renderDailyList() {
+      dailyListEl.innerHTML = "";
+      dailyIdeas.forEach((idea) => {
+        const li = document.createElement("li");
+        li.className = "daily-item";
+        li.dataset.symbol = idea.symbol;
+        li.innerHTML = `
+          <div>
+            <div class="daily-symbol">${idea.symbol} · ${idea.name}</div>
+            <div class="daily-note">${idea.note}</div>
+          </div>
+          <div class="daily-risk">${idea.risk}</div>
+        `;
+        li.addEventListener("click", () => openStockDetail(idea.symbol));
+        dailyListEl.appendChild(li);
+      });
+    }
+
+    function renderDailyDetailPreview(idea) {
+      dailyDetailEl.innerHTML = `
+        <h3>${idea.symbol} · ${idea.name}</h3>
+        <p><strong>AI confidence:</strong> ${idea.confidence}/100 · <strong>Horizon:</strong> ${idea.horizon}</p>
+        <p>${idea.thesis}</p>
+        <p class="panel-footer-note">
+          Click the name above in the list to open the full detail page for this pick.
+        </p>
+      `;
+    }
+
+    function openStockDetail(symbol) {
+      const idea = dailyIdeas.find((i) => i.symbol === symbol);
+      if (!idea) return;
+
+      stockDetailCardEl.innerHTML = `
+        <h2>${idea.symbol} · ${idea.name}</h2>
+        <div class="detail-meta">
+          <strong>AI confidence:</strong> ${idea.confidence}/100 ·
+          <strong>Suggested exit range:</strong> ${idea.targetRange} ·
+          <strong>Time horizon:</strong> ${idea.horizon}
+        </div>
+        <div class="detail-section-title">Why it shows up in the Daily 10:</div>
+        <p>${idea.thesis}</p>
+        <div class="detail-section-title">What could drive it toward the target range:</div>
+        <ul>
+          ${idea.drivers.map((d) => `<li>${d}</li>`).join("")}
+        </ul>
+        <div class="detail-section-title">Key risks to the idea:</div>
+        <ul>
+          ${idea.risks.map((r) => `<li>${r}</li>`).join("")}
+        </ul>
+        <p class="detail-disclaimer">
+          This is a prototype explanation for how an AI engine might justify a suggested idea.
+          It is strictly educational and not financial advice. The real system would
+          incorporate live fundamentals, macro conditions, and your own risk preferences.
+        </p>
+      `;
+      showPage("stockDetail");
+    }
+
+    function backToTerminal() {
+      showPage("terminal");
+    }
+
+    /**********************
+     *   QUANT CHATBOT    *
+     **********************/
+    const chatMessagesEl = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    const chatMessages = [];
+
+    function addChatMessage(role, text) {
+      chatMessages.push({ role, text });
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      chatMessagesEl.innerHTML = "";
+      chatMessages.forEach((msg) => {
+        const div = document.createElement("div");
+        div.className = "chat-message " + (msg.role === "user" ? "user" : "bot");
+        div.innerHTML = `
+          <div class="chat-meta">${msg.role === "user" ? "You" : "Quant Bot"}</div>
+          <div>${msg.text}</div>
+        `;
+        chatMessagesEl.appendChild(div);
+      });
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      addChatMessage("user", text);
+
+      const response =
+        "Here is a structured, prototype-style quant answer based on your question:<br><br>" +
+        "<strong>1. Question restated:</strong> " +
+        text +
+        "<br><br>" +
+        "<strong>2. How a real quant would think about it:</strong><br>" +
+        "- Break the problem into drivers: fundamentals, macro, sentiment, and positioning.<br>" +
+        "- Use data (earnings, balance sheet, valuation multiples, volatility) to frame upside/downside.<br><br>" +
+        "<strong>3. What this prototype can do today:</strong><br>" +
+        "Right now this chat is a front-end mock. In the full version, it would call an AI model with access " +
+        "to real market context and your watchlist to give a more tailored answer.";
+
+      setTimeout(() => {
+        addChatMessage("bot", response);
+      }, 250);
+    });
+
+    /**********************
+     * INITIALIZE APP     *
+     **********************/
+    function init() {
+      updateHeaderButton();
+      renderDailyList();
+      // Show preview for first idea by default
+      if (dailyIdeas[0]) {
+        renderDailyDetailPreview(dailyIdeas[0]);
+      }
+      addChatMessage(
+        "bot",
+        "Welcome to the Quant Chat prototype. Ask about a ticker, a risk scenario, or how to think about an idea, " +
+          "and I’ll reply with a structured mock answer."
+      );
+    }
+
+    init();
+  </script>
+</body>
+</html>

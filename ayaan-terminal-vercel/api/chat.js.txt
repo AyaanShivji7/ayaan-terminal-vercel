@@ -1,0 +1,30 @@
+// api/chat.js
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed. Use POST." });
+  }
+
+  try {
+    const { message } = req.body || {};
+
+    if (!message || typeof message !== "string") {
+      return res.status(400).json({ error: "Missing 'message' in request body" });
+    }
+
+    const reply =
+      "Prototype quant response based on your question:\n\n" +
+      `Question: "${message}"\n\n` +
+      "1) How a real quant would analyze this:\n" +
+      "- Break into drivers: fundamentals, macro, sentiment, positioning.\n" +
+      "- Use real data (earnings, valuation, volatility) to frame scenarios.\n\n" +
+      "2) What this endpoint does right now:\n" +
+      "- Returns a static structured answer. In the full version, this would call a real AI model.";
+
+    return res.status(200).json({ reply });
+  } catch (err) {
+    console.error("Chat handler error:", err);
+    return res.status(500).json({ error: "Server error in chat handler" });
+  }
+}
+
